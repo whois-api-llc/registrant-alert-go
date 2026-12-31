@@ -218,6 +218,10 @@ func (service registrantAlertServiceOp) BasicPurchase(
 		}
 	}
 
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, respErr
+	}
+
 	return &registrantAlertResp.RegistrantAlertResponse, resp, nil
 }
 
@@ -251,6 +255,10 @@ func (service registrantAlertServiceOp) BasicPreview(
 			Code:    registrantAlertResp.Code,
 			Message: registrantAlertResp.Message,
 		}
+	}
+
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return 0, resp, respErr
 	}
 
 	return registrantAlertResp.DomainsCount, resp, nil
@@ -311,6 +319,10 @@ func (service registrantAlertServiceOp) AdvancedPreview(
 		}
 	}
 
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return 0, resp, respErr
+	}
+
 	return registrantAlertResp.DomainsCount, resp, nil
 }
 
@@ -343,6 +355,10 @@ func (service registrantAlertServiceOp) AdvancedPurchase(
 			Code:    registrantAlertResp.Code,
 			Message: registrantAlertResp.Message,
 		}
+	}
+
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, respErr
 	}
 
 	return &registrantAlertResp.RegistrantAlertResponse, resp, nil

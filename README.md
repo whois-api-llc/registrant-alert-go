@@ -70,6 +70,9 @@ Basic search requires less configuration and produces broader results.
 // Make request to get a list of all domains matching the criteria.
 registrantAlertResp, _, err := client.BasicPurchase(ctx,
     &registrantalert.BasicSearchTerms{[]string{"Airbnb", "US"}, []string{"Europe", "EU"}})
+if err != nil {
+    log.Fatal(err)
+}
 
 for _, obj := range registrantAlertResp.DomainsList {
     log.Println(obj.DomainName)
@@ -78,15 +81,20 @@ for _, obj := range registrantAlertResp.DomainsList {
 
 // Make request to get only domains count.
 domainsCount, _, err := client.BasicPreview(ctx,
-    &registrantalert.BasicSearchTerms{[]string{"Google"}})
+    &registrantalert.BasicSearchTerms{[]string{"Google"}, nil})
+if err != nil {
+    log.Fatal(err)
+}
 
 log.Println(domainsCount)
 
 // Make request to get raw data in XML.
 resp, err := client.BasicRawData(ctx,
-    &registrantalert.SearchTerms{"google", "blog"},
-    &registrantalert.SearchTerms{"analytics"},
+    &registrantalert.BasicSearchTerms{[]string{"google", "blog"}, []string{"analytics"}},
     registrantalert.OptionResponseFormat("XML"))
+if err != nil {
+    log.Fatal(err)
+}
 
 log.Println(string(resp.Body))
 
@@ -96,8 +104,13 @@ log.Println(string(resp.Body))
 Advanced search allows searching through specific WHOIS fields.
 
 ```go
-registrantAlertResp, resp, err := client.AdvancedPurchase(ctx,
+registrantAlertResp, _, err := client.AdvancedPurchase(ctx,
     []registrantalert.AdvancedSearchTerm{{"RegistrantContact.Organization", "Airbnb, Inc.", true}},
     registrantalert.OptionSinceDate(time.Date(2022, 11, 01, 0, 0, 0, 0, time.UTC)))
+if err != nil {
+    log.Fatal(err)
+}
+
+log.Println(registrantAlertResp.DomainsCount)
 
 ```
